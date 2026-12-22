@@ -169,3 +169,7 @@ footer{padding-bottom:28px}
  .feature img{border-radius:10px}
 }
 @media(prefers-reduced-motion:reduce){.feature img{animation:none}}
+
+.hero header .pill{background:transparent;color:#fff;font-weight:650;box-shadow:inset 0 0 0 1px #ffffff52;text-shadow:0 1px 4px #31080099;transition:box-shadow .25s}
+.hero header .pill:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px #ffffffad}
+.hero header .pill i{background:transparent;text-shadow:none}
