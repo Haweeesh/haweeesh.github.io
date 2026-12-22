@@ -9,8 +9,26 @@
 <link rel="stylesheet" href="style.css?v=contact-3">
 <style>
 .contact-link{display:inline-flex;align-items:center;gap:.65em;min-height:44px;color:#fff;font-size:clamp(14px,1.08vw,22px);font-weight:650;white-space:nowrap;background:transparent}
-.contact-link span{color:inherit;font:1.25em Arial;transition:transform .25s}
-.contact-link:hover span{transform:translate(2px,-2px)}
+.contact-link .bubble{
+ display:grid;place-items:center;position:relative;isolation:isolate;
+ width:2.38em;aspect-ratio:1;border-radius:50%;color:#fff;
+ background:radial-gradient(ellipse at 30% 10%,#fff6,transparent 37%),linear-gradient(145deg,#ffb27850,#ff592511 56%,#ff874666);
+ box-shadow:inset 0 1px 1px #fffb,inset 0 -1px 2px #ffb18c99,inset 1px 0 1px #fff4,0 3px 12px #31060038;
+ backdrop-filter:blur(10px) saturate(155%);
+ transition:transform .55s cubic-bezier(.2,1.7,.35,1)
+}
+.bubble::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 17% 5% at 50% 10%,#fffd,transparent);transform:rotate(-32deg)}
+.bubble svg{width:54%;height:54%;transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+#about .bubble{color:#ff9463}
+@media(prefers-reduced-motion:no-preference){
+ .bubble::before{animation:glint 5s ease-in-out infinite}
+ @keyframes glint{0%,100%{transform:rotate(-42deg);opacity:.6}50%{transform:rotate(12deg);opacity:1}}
+ .contact-link:focus-visible .bubble{transform:translateY(-2px) scale(1.12)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .contact-link:hover .bubble{transform:translateY(-2px) scale(1.12)}
+ .contact-link:hover svg{transform:translate(7%,-7%)}
+}
 #about .contact-link{color:var(--accent);font-size:clamp(16px,1.3vw,24px)}
 @media(max-width:760px){header .contact-link{font-size:13px;gap:5px}}
 @media(prefers-reduced-motion:reduce){.contact-link span{transition:none}}
@@ -29,7 +47,7 @@
 <header>
 <a class="logo" href="#home">Haweeesh<span>.</span></a>
 <nav id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a></nav>
-<a class="contact-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+<a class="contact-link" href="#contact">Get in touch <span class="bubble" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
 <button aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
 </header>
 <button class="portrait" aria-label="Zoom portrait of Harish Patnaik" aria-pressed="false">
@@ -42,7 +60,7 @@
 </div>
 <section id="about" class="split pad"><div><small>About me</small><h2>I learn by<br>building things<span>.</span></h2></div>
 <div><p>I’m Harish, an AI engineer and web designer from Hyderabad. I build things you can play with, from a car configurator to a hill racer.</p><p>Right now, I’m exploring machine learning with Python and experimenting with AI tools in my development workflow.</p>
-<a class="contact-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div></section>
+<a class="contact-link" href="#contact">Get in touch <span class="bubble" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></section>
 <section id="work" class="pad"><small>Projects</small><h2>Selected work<span>.</span></h2>
 <div class="grid">
 <article><a class="project" href="ansel-project.html">
@@ -71,6 +89,21 @@
 <div class="end">© 2026 Harish Patnaik<a href="#home">Back to top ↑</a></div>
 </footer>
 <script>
+document.querySelectorAll('.contact-link').forEach(link=>{
+ const bubble=link.querySelector('.bubble');
+ function bounce(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  bubble.animate([
+   {transform:'scale(.84,.78)',offset:.14},
+   {transform:'translateY(-3px) scale(1.12,1.22)',offset:.42},
+   {transform:'scale(1.05,.97)',offset:.7},
+   {transform:'scale(1)',offset:1}
+  ],{duration:460,easing:'ease-out'});
+ }
+ link.addEventListener('pointerdown',bounce);
+ link.addEventListener('keydown',e=>{if(e.key==='Enter')bounce()});
+});
+
 const menu=document.querySelector('header button'),nav=document.querySelector('nav');
 function toggle(open){
  menu.setAttribute('aria-expanded',String(open));
