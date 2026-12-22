@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harish Patnaik — AI Engineer & Web Designer</title>
+<meta name="description" content="Harish Patnaik’s portfolio of interactive websites and browser games. AI engineer and web designer based in Hyderabad, India.">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://haweeesh.github.io/">
+<meta property="og:title" content="Harish Patnaik — AI Engineer &amp; Web Designer">
+<meta property="og:url" content="https://haweeesh.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://haweeesh.github.io/harish.png">
+<meta property="og:description" content="Explore Harish Patnaik’s interactive websites, design projects and browser games.">
+</head>
+<body>
+<main>
+<div class="intro" id="home">
+<section class="hero">
+<header>
+<a class="logo" href="#home">Haweeesh<span>.</span></a>
+<nav id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a></nav>
+<a class="pill" href="#contact">Get in touch <i>↗</i></a>
+<button aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
+</header>
+<button class="portrait" aria-label="Zoom portrait of Harish Patnaik" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path class="vertical" d="M12 5v14"/></svg>
+</button>
+<div class="name">Hey, I’m<h1>Harish<br>Patnaik<span>.</span></h1></div>
+<div class="role"><h2>AI Engineer &amp; <br>Web Designer</h2><p>Based in Hyderabad, India</p><a href="#work">Explore my work <b>↓</b></a></div>
+<div class="disciplines"><div>Web Design</div><div>Full-Stack Development</div><div>Machine Learning</div></div>
+</section>
+</div>
+<section id="about" class="split pad"><div><small>About me</small><h2>I learn by<br>building things<span>.</span></h2></div>
+<div><p>I’m Harish, an AI engineer and web designer from Hyderabad. I build things you can play with, from a car configurator to a hill racer.</p><p>Right now, I’m exploring machine learning with Python and experimenting with AI tools in my development workflow.</p>
+<a class="pill orange" href="#contact">Get in touch <i>↗</i></a></div></section>
+<section id="work" class="pad"><small>Projects</small><h2>Selected work<span>.</span></h2>
+<div class="grid">
+<article><a class="project" href="ansel-project.html">
+<figure><img src="ansel.jpg" alt="" loading="lazy"></figure>
+<h3>Ansel <i aria-hidden="true">→</i></h3><p>Furniture storefront</p></a></article>
+<article><a class="project" href="porsche-project.html">
+<figure><img src="porsche.jpg" alt="" loading="lazy"></figure>
+<h3>Porsche Collection <i aria-hidden="true">→</i></h3><p>Interactive configurator</p></a></article>
+<article><a class="project" href="ridge-project.html">
+<figure><img src="ridge.png" alt="" loading="lazy"></figure>
+<h3>Ridge Rush <i aria-hidden="true">→</i></h3><p>Physics-based racing</p></a></article>
+<article><a class="project" href="plunder-project.html">
+<figure><img src="plunder.jpg" alt="" loading="lazy"></figure>
+<h3>Plunder Flap <i aria-hidden="true">→</i></h3><p>One-tap arcade game</p></a></article>
+</div></section>
+<section id="skills" class="pad split"><div><small>Skills</small><h2>My toolkit<span>.</span></h2></div>
+<div>
+<details open><summary>Frontend</summary><p>HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS, Vite, Framer Motion</p></details>
+<details><summary>Backend &amp; databases</summary><p>Node.js, Firebase, Supabase, SQL</p></details>
+<details><summary>AI &amp; machine learning</summary><p>Python, Jupyter Notebook, Claude, Gemini, ChatGPT, GitHub Copilot</p></details>
+<details><summary>Design &amp; development tools</summary><p>VS Code, GitHub, Vercel, Notion, Canva, Microsoft Excel</p></details></div></section>
+</main>
+<footer id="contact"><small>Open to collaborations</small><h2>Let’s work together<span>.</span></h2>
+<a class="email" href="https://www.linkedin.com/in/harish-patnaik-3a321a282">Connect on LinkedIn ↗</a>
+<div class="social"><a href="https://github.com/Haweeesh">GitHub ↗</a><a href="https://www.instagram.com/haweeesh/">Instagram ↗</a></div>
+<div class="end">© 2026 Harish Patnaik<a href="#home">Back to top ↑</a></div>
+</footer>
+<script>
+const menu=document.querySelector('header button'),nav=document.querySelector('nav');
+function toggle(open){
+ menu.setAttribute('aria-expanded',String(open));
+ menu.textContent=open?'×':'☰';
+ nav.classList.toggle('open',open);
+}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(e.target!==menu) toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+const portrait=document.querySelector('.portrait');
+const hero=portrait.closest('.hero');
+function setZoom(active){
+ hero.classList.toggle('zoomed',active);
+ portrait.setAttribute('aria-pressed',String(active));
+}
+portrait.onclick=()=>setZoom(!hero.classList.contains('zoomed'));
+document.addEventListener('click',event=>{
+ if(!portrait.contains(event.target))setZoom(false);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')setZoom(false);
+});
+portrait.addEventListener('blur',()=>setZoom(false));
+</script>
+</body></html>
+
